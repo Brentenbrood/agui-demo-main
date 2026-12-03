@@ -1,0 +1,38 @@
+<header>
+    <h1>Productshowcase</h1>
+    <span class="badge">MCP + AG-UI (SSE) + CopilotKit + Azure</span>
+    @if (busy()) {
+        <span class="busy" aria-live="polite">Bezig…</span>
+    }
+</header>
+
+<main>
+    <section class="showcase" [class.is-busy]="busy()">
+        @if (busy()) {
+            <div class="busy-overlay">Agent zoekt producten…</div>
+        }
+        @switch (component()) {
+            @case (ComponentName.ProductTable) {
+                <app-product-table [products]="items()" />
+            }
+            @case (ComponentName.ProductCard) {
+                @if (items().length > 0) {
+                    <div class="grid">
+                        @for (p of items(); track p.id) {
+                            <app-product-card [product]="p" />
+                        }
+                    </div>
+                } @else {
+                    <app-product-card [product]="null" />
+                }
+            }
+            @default {
+                <app-product-card [product]="null" />
+            }
+        }
+    </section>
+
+    <section class="chat">
+        <copilot-chat agentId="default" />
+    </section>
+</main>

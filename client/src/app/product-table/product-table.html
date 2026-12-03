@@ -1,0 +1,22 @@
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Naam</th>
+            <th>Prijs</th>
+            <th>Voorraad</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (p of products(); track p.id) {
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.price | currency: p.currency : 'symbol' : '1.2-2' }}</td>
+                <td [class.out]="!p.inStock">
+                    {{ p.inStock ? 'Op voorraad' : 'Niet op voorraad' }}
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

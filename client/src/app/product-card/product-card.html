@@ -1,0 +1,20 @@
+@if (product(); as p) {
+    <article class="card">
+        <p>{{ p.id }}</p>
+        <img [src]="p.imageUrl" [alt]="p.name" />
+        <div class="body">
+            <h2>{{ p.name }}</h2>
+            <p class="description">{{ p.description }}</p>
+            <div class="row">
+                <span class="price">
+                    {{ p.price | currency: p.currency : 'symbol' : '1.2-2' }}
+                </span>
+                <span class="stock" [class.out]="!p.inStock">
+                    {{ p.inStock ? 'Op voorraad' : 'Niet op voorraad' }}
+                </span>
+            </div>
+        </div>
+    </article>
+} @else {
+    <div class="placeholder">Vraag de assistent om een product, bijvoorbeeld <em>"toon de hoodie"</em>.</div>
+}

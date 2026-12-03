@@ -1,0 +1,24 @@
+# Dependencies
+client/node_modules
+server/node_modules
+
+# Build outputs
+client/dist
+server/dist
+client/.angular
+preview
+
+# IDE
+.idea
+.vscode
+
+# OS
+.DS_Store
+
+# Prisma
+server/src/generated
+
+# Environment
+.env
+.env.*
+!.env.example

@@ -1,0 +1,99 @@
+header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: #1d1f23;
+    color: #fff;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.badge {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.busy {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: #9ad0ff;
+}
+
+.showcase {
+    position: relative;
+    min-height: 200px;
+
+    &.is-busy {
+        opacity: 0.72;
+        pointer-events: none;
+    }
+}
+
+.busy-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.55);
+    font-size: 0.95rem;
+    color: #333;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr minmax(320px, 400px);
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.chat {
+    height: 70vh;
+    min-height: 420px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+    ::ng-deep [data-testid='copilot-welcome-screen'] {
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+    }
+
+    ::ng-deep [data-testid='copilot-welcome-screen'] > div {
+        align-items: center !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+    }
+
+    ::ng-deep [data-testid='copilot-welcome-screen'] h1 {
+        flex-shrink: 0 !important;
+        margin-top: 16px !important;
+    }
+
+    ::ng-deep [data-testid='copilot-welcome-screen'] copilot-chat-input {
+        flex-shrink: 0 !important;
+        margin-bottom: 16px !important;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
